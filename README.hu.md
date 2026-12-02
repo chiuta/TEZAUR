@@ -275,7 +275,7 @@ mindkét protokollra (Ollama NDJSON, OpenAI SSE) folyamaton belüli hamis szerve
 
 ## Licenc
 
-MIT © 2026 Alexio (https://trom.tf) — lásd [LICENSE](LICENSE).
+Apache-2.0 © 2026 Alexio (https://trom.tf) — lásd [LICENSE](LICENSE).
 
 ## Hivatkozás-audit benchmark és hivatkozás-ellenőrzés
 

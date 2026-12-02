@@ -275,7 +275,7 @@ für beide Protokolle (Ollama NDJSON, OpenAI SSE) gegen prozessinterne Fake-Serv
 
 ## Lizenz
 
-MIT © 2026 Alexio (https://trom.tf) — siehe [LICENSE](LICENSE).
+Apache-2.0 © 2026 Alexio (https://trom.tf) — siehe [LICENSE](LICENSE).
 
 ## Benchmark der Zitatprüfung und Referenzprüfung
 

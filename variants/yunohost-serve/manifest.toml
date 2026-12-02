@@ -10,7 +10,7 @@ version = "0.1.0~ynh1"
 maintainers = ["Alexio"]
 
 [upstream]
-license = "MIT"
+license = "Apache-2.0"
 website = "https://github.com/chiuta/TEZAUR"
 code = "https://github.com/chiuta/TEZAUR"
 

@@ -4,7 +4,7 @@
   "description": "Ask your own notes and drafts (Markdown, LaTeX, text) with a local model; answers cite file and line.",
   "version": "1.0.0",
   "publisher": "trom",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Alexio <alexio@trom.tf> (https://trom.tf)",
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Education", "Other"],

@@ -275,7 +275,7 @@ para ambos os protocolos (Ollama NDJSON, OpenAI SSE) contra servidores falsos em
 
 ## Licença
 
-MIT © 2026 Alexio (https://trom.tf) — veja [LICENSE](LICENSE).
+Apache-2.0 © 2026 Alexio (https://trom.tf) — veja [LICENSE](LICENSE).
 
 ## Referência de auditoria de citações e verificação de referências
 

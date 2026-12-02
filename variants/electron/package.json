@@ -5,7 +5,7 @@
   "description": "Asistent local de cercetare pentru teză, cu citări verificabile",
   "author": "Alexio <alexio@trom.tf>",
   "homepage": "https://github.com/chiuta/TEZAUR",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "main": "main.js",
   "scripts": {
     "prepare-web": "python3 ../build-web.py app",

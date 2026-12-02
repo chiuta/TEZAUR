@@ -8,6 +8,6 @@
   "engines": { "node": ">=18" },
   "files": ["index.js", "index.d.ts", "bin", "README.md"],
   "keywords": ["research", "thesis", "rag", "citations", "local-first"],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Alexio <alexio@trom.tf> (https://trom.tf)"
 }

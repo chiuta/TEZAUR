@@ -92,7 +92,7 @@ nu a fost niciodată rulat cu un model real).
 - Numărul de integrări nu măsoară valoarea. Un doctorand are nevoie de ~5 lucruri bine făcute, nu de 40 făcute pe jumătate.
 
 ## Datorii administrative
-- Licența: MIT, autor Alexio (https://trom.tf), ca la celelalte aplicații — `LICENSE` adăugat, câmpurile `license`/`authors` completate în toate pachetele (rezolvat după recenzie).
+- Licența: Apache-2.0, autor Alexio (https://trom.tf), ca la celelalte aplicații — `LICENSE` adăugat, câmpurile `license`/`authors` completate în toate pachetele (rezolvat după recenzie).
 - Înlocuiți `OWNER` și valorile SHA256 din manifestele de pachete; verificați dacă `tezaur-client` e liber pe PyPI și npm.
 - Formatul indexului (bincode) nu are migrare: o versiune nouă poate cere `ingest --force`. Păstrați biblioteca originală, nu doar indexul.
 - Nu există versiuni semnate (Windows/macOS/magazine).
