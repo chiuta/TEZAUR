@@ -2,7 +2,7 @@
 
 Sursă publică:
 - *CSL 1.0.2 Specification* (variabile, tipuri, nume, date), licență CC BY-SA 4.0 — https://docs.citationstyles.org/en/v1.0.2/specification.html ; text citit din https://raw.githubusercontent.com/citation-style-language/documentation/master/specification.rst
-- Schema JSON „CSL input data” (licență MIT, fișierul LICENSE.txt al depozitului) — https://raw.githubusercontent.com/citation-style-language/schema/master/schemas/input/csl-data.json ; id-ul schemei: https://resource.citationstyles.org/schema/v1.0/input/json/csl-data.json
+- Schema JSON „CSL input data” (licență Apache-2.0, fișierul LICENSE.txt al depozitului) — https://raw.githubusercontent.com/citation-style-language/schema/master/schemas/input/csl-data.json ; id-ul schemei: https://resource.citationstyles.org/schema/v1.0/input/json/csl-data.json
 
 Stare: candidat · Dimensiune: M · Dependențe: 01 (tipuri), 02 (identificatori), 04 (nume) · Data: 2026-11-09
 
@@ -54,7 +54,7 @@ Programul își scrie bibliografia în CSL JSON (și în plicul `citation/csl` a
 ## Necunoscute
 - Semnificația `parse-names`, `static-ordering`, `comma-suffix` în datele reale.
 - Dacă exporturile reale folosesc șiruri EDTF pentru date.
-- Licența fișierelor de localizare nu intră aici; doar schema (MIT) și specificația (CC BY-SA 4.0) au fost citite.
+- Licența fișierelor de localizare nu intră aici; doar schema (Apache-2.0) și specificația (CC BY-SA 4.0) au fost citite.
 - Versiunea schemei citite (ramura principală) față de cea legată de CSL 1.0.2 [necunoscut].
 
 ## Verificare (verificare.md)

@@ -3,7 +3,7 @@ PackageVersion: 0.5.3
 PackageLocale: en-US
 Publisher: Alexio
 PackageName: TEZAUR
-License: MIT
+License: Apache-2.0
 ShortDescription: Local, citation-grounded research assistant for writing a thesis
 PackageUrl: https://trom.tf
 ManifestType: defaultLocale

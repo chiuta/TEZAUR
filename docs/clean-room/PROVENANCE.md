@@ -33,7 +33,7 @@ Pentru lansări comerciale sau donații semnificative, cere o opinie de la un av
 - `README.md:219-223` preia idei de la **UberStudent** (distribuție Linux pentru studenți, abandonată): meniu pe abilități academice, ajutoare de studiu, ghid de prim start. Doar idei de structură; nu s-a găsit text sau cod copiat.
 - `COMPETITION.md` compară cu alte produse (AnythingLLM, GPT4All, Kotaemon, Khoj, NotebookLM, PrivateGPT, Open WebUI ș.a.), din surse citate. Documentul spune că niciun concurent nu a fost rulat. Nu s-a găsit text copiat din concurenți.
 - Implementări proprii verificate: SHA-256/HMAC (`src/sha256.rs`, constante standard FIPS 180-4), cititor zip/docx/epub în `tezaur.html`. Nu există liste de stopwords preluate.
-- Nu există antete de copyright în fișiere individuale; acoperirea e globală prin `REUSE.toml` (MIT, „2026 Alexio").
+- Nu există antete de copyright în fișiere individuale; acoperirea e globală prin `REUSE.toml` (Apache-2.0, „2026 Alexio").
 
 ### Afirmații din documentație mai tari decât dovezile
 - „Răspunde doar din biblioteca ta" (`index.html`, `README.md`): `REVIEW.md` spune că proiectul **nu a fost rulat niciodată cu un model real**, iar README admite că verificarea citărilor e mecanică. Formulare apărabilă: „instruit să răspundă din sursele tale; citările sunt verificate mecanic". Evită „garantează" până la un test cu model real.
