@@ -1,4 +1,4 @@
-Apache License 2.0
+MIT License
 
 Copyright (c) 2026 Alexio (https://trom.tf)
 
