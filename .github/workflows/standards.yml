@@ -3,18 +3,19 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+permissions: { contents: read }
 jobs:
   rust:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo fmt --check
       - run: cargo clippy --release --all-targets -- -D warnings
       - run: cargo install cargo-audit --locked && cargo audit
   html:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: W3C Nu HTML checker on every HTML file
         run: |
           npm i --prefix /tmp/vnu vnu-jar --silent
@@ -23,7 +24,7 @@ jobs:
   repo:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: pip install reuse actionlint-py webvtt-py
       - name: REUSE (SPDX licence and copyright on every file)
         run: reuse lint

@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['variants/**', 'packaging/**', 'flake.nix', 'Dockerfile', '.github/workflows/real-variants.yml', 'src/**', 'Cargo.*']
+permissions: { contents: read }
 env:
   REPO: ${{ github.repository }}
   OWNER: ${{ github.repository_owner }}
@@ -12,15 +13,15 @@ jobs:
   nix:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v27
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: cachix/install-nix-action@ba0dd844c9180cbf77aa72a116d6fbc515d0e87b # v27
       - name: nix build + run the packaged binary
         run: bash .github/annotate.sh bash -c 'nix build .#tezaur -L && ./result/bin/tezaur --version && nix-instantiate --parse variants/deploy/nix/nixos-module.nix >/dev/null'
 
   flatpak:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
       - run: flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       - name: build the Flatpak from this checkout (placeholder source replaced by the local tree)
@@ -41,7 +42,7 @@ jobs:
   snap:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: use the local tree as the snap source
         run: |
           mkdir -p snap && python3 - <<'EOF'
@@ -52,7 +53,7 @@ jobs:
           open('snap/snapcraft.yaml', 'w').write(s)
           EOF
           cat snap/snapcraft.yaml
-      - uses: snapcore/action-build@v1
+      - uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1.3.0
         id: build
       - run: |
           sudo snap install --dangerous --classic ${{ steps.build.outputs.snap }} 2>&1 || sudo snap install --dangerous ${{ steps.build.outputs.snap }}
@@ -61,9 +62,9 @@ jobs:
   helm:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: azure/setup-helm@v4
-      - uses: helm/kind-action@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+      - uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1.14.0
       - name: lint + template
         run: bash .github/annotate.sh bash -c 'helm lint variants/deploy/helm/tezaur --set token=x && helm template t variants/deploy/helm/tezaur --set token=x >/dev/null'
       - name: build the image, load it into kind
@@ -81,7 +82,7 @@ jobs:
   docker:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: main image
         run: |
           bash .github/annotate.sh docker build -t tezaur:ci .
@@ -100,7 +101,7 @@ jobs:
   quadlet:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: bash .github/annotate.sh docker build -t localhost/tezaur:ci .
       - name: Quadlet dry-run with the real generator, then run the generated unit
         run: |
@@ -119,9 +120,9 @@ jobs:
   mediawiki:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo build --release
       - name: a real tezaur server over a tiny library, with a fake model
         run: |
@@ -142,7 +143,7 @@ jobs:
   zotero:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: real Zotero 7 under Xvfb with the plugin installed in a fresh profile
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb libgtk-3-0 libdbus-glib-1-2 libasound2t64 zip
@@ -164,7 +165,7 @@ jobs:
   firefox:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: bash variants/build-extension.sh && ls dist
       - name: real Firefox installs the add-on and the content script runs on a page
         run: |
@@ -174,8 +175,8 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - run: cargo build --release
       - name: Inno Setup installer built, installed silently, binary run
         shell: bash
@@ -230,7 +231,7 @@ jobs:
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Homebrew formula and cask audited/styled by real brew
         run: |
           brew tap-new local/t
@@ -251,7 +252,7 @@ jobs:
     container: archlinux:base-devel
     steps:
       - run: pacman -Syu --noconfirm git cargo poppler tesseract
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: makepkg with the PKGBUILD against the local tarball
         run: |
           git config --global --add safe.directory '*'

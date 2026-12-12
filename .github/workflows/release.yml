@@ -13,14 +13,18 @@ jobs:
     runs-on: ubuntu-26.04
     outputs: { tag: '${{ steps.t.outputs.tag }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: t
-        run: echo "tag=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
-      - name: Create the GitHub Release (notes from .github/release-notes/<tag>.md when present)
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env: { TAG: '${{ inputs.tag || github.ref_name }}' }
         run: |
-          f=.github/release-notes/${{ steps.t.outputs.tag }}.md; [ -f "$f" ] || { echo "Release ${{ steps.t.outputs.tag }}" > /tmp/n.md; f=/tmp/n.md; }
-          gh release view "${{ steps.t.outputs.tag }}" >/dev/null 2>&1 || gh release create "${{ steps.t.outputs.tag }}" --title "TEZAUR ${{ steps.t.outputs.tag }}" --notes-file "$f" --target "${{ github.sha }}"
+          # the tag reaches the scripts below only through the environment, and only if it looks like a version tag
+          printf '%s' "$TAG" | grep -Eq '^v[0-9A-Za-z._-]+$' || { echo "::error::unexpected tag name"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Create the GitHub Release (notes from .github/release-notes/<tag>.md when present)
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ steps.t.outputs.tag }}' }
+        run: |
+          f=".github/release-notes/$TAG.md"; [ -f "$f" ] || { echo "Release $TAG" > /tmp/n.md; f=/tmp/n.md; }
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "TEZAUR $TAG" --notes-file "$f" --target "${{ github.sha }}"
   assets:
     needs: release
     # Attach CLI binaries (and the .deb) to the GitHub Release of the tag.
@@ -32,7 +36,7 @@ jobs:
           - { os: windows-latest, name: windows-x86_64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release
       - name: Package
         shell: bash
@@ -43,7 +47,7 @@ jobs:
           if [ "${{ runner.os }}" = Linux ]; then ./variants/build-deb.sh && cp dist/*.deb out/; fi
           cd out && : > SHA256SUMS-${{ matrix.name }}.txt && for f in *.tar.gz *.zip *.deb; do [ -f "$f" ] && { sha256sum "$f" 2>/dev/null || shasum -a 256 "$f"; } >> SHA256SUMS-${{ matrix.name }}.txt; done; true
       - name: Attest build provenance (keyless, Sigstore; verify with `gh attestation verify FILE -R OWNER/REPO`)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with: { subject-path: 'out/*.tar.gz, out/*.zip, out/*.deb' }
       - name: Upload to the release
         shell: bash
@@ -63,7 +67,7 @@ jobs:
           - { os: ubuntu-26.04-arm, target: aarch64-unknown-linux-musl, name: linux-aarch64-static }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
       - run: rustup target add ${{ matrix.target }}
       - run: cargo build --release --target ${{ matrix.target }}
@@ -84,7 +88,7 @@ jobs:
           tar -C out -czf out/tezaur-${{ needs.release.outputs.tag }}-${{ matrix.name }}.tar.gz tezaur-${{ matrix.name }}
           DEB_ARCH=$([ "${{ matrix.target }}" = x86_64-unknown-linux-musl ] && echo amd64 || echo arm64) BIN="$B" STATIC=1 ./variants/build-deb.sh && cp dist/*_static.deb out/
           cd out && : > SHA256SUMS-${{ matrix.name }}.txt && for f in *.tar.gz *.deb; do sha256sum "$f" >> SHA256SUMS-${{ matrix.name }}.txt; done
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with: { subject-path: 'out/*.tar.gz, out/*.deb' }
       - name: Upload to the release
         env: { GH_TOKEN: '${{ github.token }}' }
@@ -95,10 +99,10 @@ jobs:
         os: [ubuntu-26.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release
       - run: cargo test --release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tezaur-cli-${{ matrix.os }}
           path: |
@@ -109,16 +113,16 @@ jobs:
   deb:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release && ./variants/build-deb.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: tezaur-deb, path: dist/*.deb }
   extensions:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: ./variants/build-extension.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: tezaur-extensions, path: dist/*.zip }
   electron:
     strategy:
@@ -127,13 +131,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults: { run: { working-directory: variants/electron } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm install
       - run: bash ../../.github/annotate.sh npm run dist
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tezaur-electron-${{ matrix.os }}
           path: dist/electron/*.*
@@ -144,34 +148,34 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults: { run: { working-directory: variants/tauri } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - if: matrix.os == 'ubuntu-26.04'
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm install
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tezaur-tauri-${{ matrix.os }}
           path: variants/tauri/src-tauri/target/release/bundle/**
   docker:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: python3 variants/build-web.py variants/docker/site && cp pwa/manifest.webmanifest pwa/sw.js pwa/icon-*.png variants/docker/site/
       - run: docker build -t tezaur variants/docker
   editors:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: node --test variants/core/test.js
       - run: ./variants/build-obsidian.sh && ./variants/build-vscode.sh && ./variants/build-office.sh
       - run: cd dist/vscode && npx --yes @vscode/vsce package --allow-missing-repository --skip-license
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tezaur-editors
           path: |
@@ -181,20 +185,20 @@ jobs:
   ios-simulator:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: brew install xcodegen
       - run: cd variants/ios && xcodegen && xcodebuild -project Tezaur.xcodeproj -scheme Tezaur -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
   rpm:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release && cargo install cargo-generate-rpm --locked && cargo generate-rpm
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: tezaur-rpm, path: target/generate-rpm/*.rpm }
   windows-installer:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: .\build-portable.bat
         shell: cmd
       - run: choco install innosetup -y --no-progress
@@ -202,27 +206,27 @@ jobs:
         shell: bash
       - run: bash .github/annotate.sh "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" variants/windows/tezaur.iss
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: tezaur-windows-installer, path: dist/TEZAUR-setup-*.exe }
   capacitor-android:
     runs-on: ubuntu-26.04
     defaults: { run: { working-directory: variants/capacitor } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: { distribution: temurin, java-version: '17' }
       - run: npm install && npm run android
       - run: cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: tezaur-capacitor-apk, path: variants/capacitor/android/app/build/outputs/apk/debug/*.apk }
   plugins:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils texlive-latex-base texlive-latex-recommended php-cli vim pandoc zip && pip install pynacl lupa genanki ipython ipykernel nbclient nbformat pyyaml playwright && python -m playwright install --with-deps chromium
       - run: cargo build --release
@@ -231,7 +235,7 @@ jobs:
       - run: variants/build-plugins.sh
       - run: bash .github/annotate.sh bash variants/tests/run-all.sh
       - run: ./variants/build-deb.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tezaur-plugins
           path: |
@@ -245,7 +249,7 @@ jobs:
     runs-on: ubuntu-26.04
     permissions: { contents: write }
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { path: artifacts }
       - run: |
           mkdir out
@@ -253,5 +257,5 @@ jobs:
             d=$(basename "$(dirname "$f")"); cp "$f" "out/${d}__$(basename "$f")"
           done
           (cd out && sha256sum * > SHA256SUMS.txt); ls -la out
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with: { files: out/*, generate_release_notes: true }
