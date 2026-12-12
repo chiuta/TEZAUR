@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-permissions: { contents: read, pages: write, id-token: write }
+# Least privilege: the builders only read; the deploy job alone may publish to Pages.
+permissions: { contents: read }
 jobs:
   apt:
     runs-on: ubuntu-26.04
@@ -117,6 +118,7 @@ jobs:
         with: { name: repo-fdroid, path: out }
   deploy:
     needs: [apt, rpm, flatpak, fdroid]
+    permissions: { contents: read, pages: write, id-token: write }
     runs-on: ubuntu-26.04
     outputs:
       url: ${{ steps.dep.outputs.page_url }}

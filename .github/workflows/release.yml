@@ -6,9 +6,11 @@ on:
       tag: { description: 'Tag to release (created from the selected branch if it does not exist), e.g. v0.4.0', required: false }
   push:
     tags: ['v*']
-permissions: { contents: write, id-token: write, attestations: write }
+# Least privilege: every job reads; only the three jobs that create the release, attest and upload get more.
+permissions: { contents: read }
 jobs:
   release:
+    permissions: { contents: write }
     if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
     runs-on: ubuntu-26.04
     outputs: { tag: '${{ steps.t.outputs.tag }}' }
@@ -26,6 +28,7 @@ jobs:
           f=".github/release-notes/$TAG.md"; [ -f "$f" ] || { echo "Release $TAG" > /tmp/n.md; f=/tmp/n.md; }
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "TEZAUR $TAG" --notes-file "$f" --target "${{ github.sha }}"
   assets:
+    permissions: { contents: write, id-token: write, attestations: write }
     needs: release
     # Attach CLI binaries (and the .deb) to the GitHub Release of the tag.
     strategy:
@@ -58,6 +61,7 @@ jobs:
           ls -la "${files[@]}"
           gh release upload "${{ needs.release.outputs.tag }}" "${files[@]}" --clobber -R "${{ github.repository }}"
   linux-static:
+    permissions: { contents: write, id-token: write, attestations: write }
     # For older Linux: fully static musl binaries (no glibc, any kernel from 3.2) as tar.gz and as a .deb, x86_64 and arm64.
     needs: release
     strategy:
