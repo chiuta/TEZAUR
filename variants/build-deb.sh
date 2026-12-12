@@ -12,7 +12,22 @@ mkdir -p "$R/usr/share/man/man1" "$R/DEBIAN" "$R/usr/bin" "$R/usr/share/doc/teza
 install -m755 "$BIN" "$R/usr/bin/tezaur"
 install -m644 README.md "$R/usr/share/doc/tezaur/README.md"
 install -m644 THIRD-PARTY-NOTICES.md "$R/usr/share/doc/tezaur/THIRD-PARTY-NOTICES.md"
-install -m644 LICENSE "$R/usr/share/doc/tezaur/copyright"
+# machine-readable copyright (DEP-5): points to the system copy of the Apache-2.0 text instead of embedding it
+cat > "$R/usr/share/doc/tezaur/copyright" <<'C'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: TEZAUR
+Source: https://github.com/chiuta/TEZAUR
+
+Files: *
+Copyright: 2026 Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>
+License: Apache-2.0
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0.
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+C
+chmod 644 "$R/usr/share/doc/tezaur/copyright"
 # changelog (Debian format, native package) and man page
 printf 'tezaur (%s) unstable; urgency=medium\n\n  * Release %s. See https://github.com/chiuta/TEZAUR/releases for the notes.\n\n -- Alexio <alexio@trom.tf>  %s\n' "$VER" "$VER" "$(date -R)" | gzip -9n > "$R/usr/share/doc/tezaur/changelog.gz"
 { printf '.TH TEZAUR 1 "" "tezaur %s" "User Commands"\n.SH NAME\ntezaur \\- local, citation-grounded research assistant\n.SH SYNOPSIS\n.B tezaur\n[\\fIcommand\\fR] [\\fIoptions\\fR]\n.SH DESCRIPTION\nIndexes your own documents and answers only from them, with checkable citations. Runs against a local model server.\n.SH COMMANDS\n.nf\n' "$VER"; "$BIN" --help 2>&1 | sed 's/^\./\\&./; s/\\/\\\\/g'; printf '.fi\n.SH SEE ALSO\nhttps://github.com/chiuta/TEZAUR\n.SH AUTHOR\nAlexio <alexio@trom.tf>\n'; } | gzip -9n > "$R/usr/share/man/man1/tezaur.1.gz"
