@@ -689,7 +689,10 @@ pub fn serve(ctx: &Ctx, o: &Opts) -> Result<()> {
             );
             continue;
         }
-        if method == Method::Options && path.starts_with("/api/mesh/") {
+        // Cross-origin reads of the Mesh API are for token-protected nodes only. A token-less server lives on loopback and
+        // trusts whoever reaches it: with `Access-Control-Allow-Origin: *` any web page open in the same browser could read
+        // the shared documents with a plain cross-site GET (the Host and Origin checks below do not stop a simple GET).
+        if method == Method::Options && path.starts_with("/api/mesh/") && o.token.is_some() {
             let _ = req.respond(
                 Response::empty(204)
                     .with_header(hdr("Access-Control-Allow-Origin", "*"))
@@ -829,7 +832,7 @@ pub fn serve(ctx: &Ctx, o: &Opts) -> Result<()> {
                 json!({"error": "internal error (the request was dropped; the server is still running)"}),
             ),
         };
-        if path.starts_with("/api/mesh/") {
+        if path.starts_with("/api/mesh/") && o.token.is_some() {
             resp = resp.with_header(hdr("Access-Control-Allow-Origin", "*"));
         }
         let _ = req.respond(resp);

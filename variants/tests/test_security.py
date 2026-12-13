@@ -20,6 +20,20 @@ try:
     check("same-origin POST allowed", req(u + "/api/mesh/peers", "POST", {"Origin": u}, body) == 200)
     check("non-browser POST (no Origin) allowed", req(u + "/api/mesh/peers", "POST", {}, body) == 200)
     check("rebinding Host refused", req(u + "/api/health", "GET", {"Host": "evil.example"}) == 403)
+    def acao(url, method="GET", headers=None):
+        try: return urllib.request.urlopen(urllib.request.Request(url, method=method, headers=headers or {}), timeout=10).headers.get("Access-Control-Allow-Origin")
+        except urllib.error.HTTPError as e: return e.headers.get("Access-Control-Allow-Origin")
+    evil = {"Origin": "http://evil.example"}
+    check("token-less node: no CORS grant on the Mesh API (a web page cannot read shared documents)",
+          all(acao(u + p, "GET", evil) is None for p in ("/api/mesh/manifest", "/api/mesh/info", "/api/mesh/peers", "/api/mesh/bundle", "/api/mesh/search?q=days")))
+    check("token-less node: no CORS preflight grant", acao(u + "/api/mesh/peers", "OPTIONS", dict(evil, **{"Access-Control-Request-Method": "POST"})) is None)
+finally:
+    p.kill()
+p = subprocess.Popen([B, "serve", "--port", "8898", "--token", "s3cret"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
+try:
+    u = "http://127.0.0.1:8898"
+    check("token node: Mesh API still answers browser peers that hold the token (CORS kept)", acao(u + "/api/mesh/info", "GET", {"Origin": "http://peer.example", "Authorization": "Bearer s3cret"}) == "*")
+    check("token node: no token, no data", req(u + "/api/mesh/manifest", "GET", {"Origin": "http://evil.example"}) == 401)
 finally:
     p.kill()
 z = zipfile.ZipFile(tmp + "/bomb.docx", "w", zipfile.ZIP_DEFLATED); z.writestr("word/document.xml", "<w:t>" + "a" * (300 << 20) + "</w:t>"); z.close()
