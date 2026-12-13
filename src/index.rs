@@ -217,7 +217,7 @@ impl Bm25 {
             .map(|(i, s)| (i as usize, s))
             .filter(|(i, _)| keep(*i))
             .collect();
-        v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
+        v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
         v.truncate(n);
         v
     }
@@ -263,7 +263,7 @@ fn dense_search(
             Some((i, e.iter().zip(q).map(|(a, b)| a * b).sum()))
         })
         .collect();
-    v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
+    v.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
     v.truncate(n);
     v
 }
@@ -446,8 +446,7 @@ impl<'a> Searcher<'a> {
             .collect();
         v.sort_by(|a, b| {
             b.score
-                .partial_cmp(&a.score)
-                .unwrap()
+                .total_cmp(&a.score)
                 .then(a.chunk.cmp(&b.chunk))
         });
         let mut per_doc: HashMap<usize, usize> = HashMap::new();

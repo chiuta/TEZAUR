@@ -161,10 +161,10 @@ pub fn parse_cards(text: &str) -> Vec<(String, String)> {
         let l = line.trim().trim_start_matches(|c: char| {
             c.is_ascii_digit() || matches!(c, '-' | '*' | '•' | '.' | ')' | ' ')
         });
-        let lower = l.to_lowercase();
+        let lower = l.to_ascii_lowercase(); // ASCII-only: byte offsets must match `l`
         let Some(q0) = lower.find("q:") else { continue };
         let after_q = &l[q0 + 2..];
-        let lower_after = after_q.to_lowercase();
+        let lower_after = after_q.to_ascii_lowercase();
         let Some(a0) = lower_after
             .find("| a:")
             .or_else(|| lower_after.find("|a:"))
@@ -174,7 +174,7 @@ pub fn parse_cards(text: &str) -> Vec<(String, String)> {
         };
         let question = after_q[..a0].trim().trim_end_matches('|').trim();
         let rest = &after_q[a0..];
-        let answer = rest[rest.to_lowercase().find("a:").unwrap() + 2..].trim();
+        let answer = rest[rest.to_ascii_lowercase().find("a:").map_or(0, |k| k + 2)..].trim();
         if !question.is_empty() && !answer.is_empty() {
             out.push((question.to_string(), answer.to_string()));
         }
