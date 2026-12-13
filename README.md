@@ -307,6 +307,11 @@ Reading it: wrong sources, unrelated sentences and changed figures are caught; n
 
 pdf.js 3.11.174 (Apache-2.0) is bundled locally in the PWA (`pwa/vendor/pdfjs`, cached by its service worker), in the browser extension (`variants/build-extension.sh` copies it and `build-web.py --local-pdfjs` points the page at it) and in the YunoHost variant; the single-file `tezaur.html`, and the other wrappers built with `build-web.py`, load it from jsDelivr with a Subresource Integrity hash (the PDF worker is not integrity-checked). transformers.js (jsDelivr, dynamic import, no SRI possible) and the Whisper tiny model (Hugging Face) are still fetched from the internet; bots forward messages through third-party services. "Local" therefore applies to your documents and the retrieval index, not to every variant at all times. PDF and OCR features need `pdftotext`, `pdftoppm` and `tesseract` installed. Recommended models (`llama3.1:8b`, `bge-m3`) are not bundled and carry their own licences (Llama 3.1 has its own community licence with use restrictions). Provenance: `docs/clean-room/PROVENANCE.md`.
 
+
+### Why the Android app allows cleartext HTTP
+
+The Android app sets `usesCleartextTraffic="true"` on purpose. It is an HTTPS-served WebView page that calls the model server you configure (Ollama, Jan, an OpenAI-compatible server), which on a phone is normally another machine on your LAN reached by plain `http://<ip>:<port>`. Android network security configs cannot allow cleartext for an IP range, and `localhost` on the phone is the phone itself, so a localhost-only rule would break that use. TEZAUR sends your question and library excerpts to that server unencrypted, so use a trusted network or a localhost/VPN/HTTPS endpoint.
+
 ## Support
 
 Trade-free: no tracking, no ads. If it is useful to you, you can support the author: https://buymeacoffee.com/echo.of.the.strings
