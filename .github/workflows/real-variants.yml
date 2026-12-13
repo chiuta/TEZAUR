@@ -99,7 +99,7 @@ jobs:
         run: bash .github/annotate.sh bash -c 'docker build -t tezaur:ci . && docker build --build-arg SERVER_IMAGE=tezaur:ci -t tezaur-ext:ci variants/deploy/docker-desktop'
 
   quadlet:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: bash .github/annotate.sh docker build -t localhost/tezaur:ci .

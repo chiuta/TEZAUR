@@ -34,7 +34,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: ubuntu-24.04, name: linux-x86_64 }  # glibc 2.39: the binary and .deb must run on older distros, so not on the newest runner
+          - { os: ubuntu-26.04, name: linux-x86_64 }  # glibc 2.39: the binary and .deb must run on older distros, so not on the newest runner
           - { os: macos-latest, name: macos-arm64 }
           - { os: windows-latest, name: windows-x86_64 }
     runs-on: ${{ matrix.os }}
@@ -115,7 +115,7 @@ jobs:
             target/release/TezaurPortable.exe
           if-no-files-found: ignore
   deb:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release && ./variants/build-deb.sh
@@ -193,7 +193,7 @@ jobs:
       - run: brew install xcodegen
       - run: cd variants/ios && xcodegen && xcodebuild -project Tezaur.xcodeproj -scheme Tezaur -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
   rpm:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: cargo build --release && cargo install cargo-generate-rpm --locked && cargo generate-rpm
