@@ -2,7 +2,7 @@
   "name": "Tezaur",
   "version": "0.1.0",
   "type": "parserhook",
-  "license-name": "MIT",
+  "license-name": "Apache-2.0",
   "descriptionmsg": "tezaur-desc",
   "requires": { "MediaWiki": ">= 1.39.0" },
   "MessagesDirs": { "Tezaur": ["i18n"] },

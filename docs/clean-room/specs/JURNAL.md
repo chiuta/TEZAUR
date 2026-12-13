@@ -28,7 +28,7 @@ Restricții de acces ale sesiunii (fapte): din gazdele standardelor, doar o part
 | 2026-11-09 | Manning, Raghavan, Schütze, *Introduction to Information Retrieval*, cap. 2.4 (nlp.stanford.edu/IR-book) | Carte publicată (Cambridge University Press), versiune online; doar metode | indexuri poziționale, interogări de expresie și apropiere | citire documentație publică (rezumat) | 10 |
 | 2026-11-09 | RFC 8785 (JCS), rfc-editor.org | Document IETF; condițiile Trust Legal Provisions neverificate; doar fapte | reguli de serializare, vectori de test | citire documentație publică (rezumat) | 14 |
 | 2026-11-09 | WCAG 2.2, fișierele de criterii de succes și definiții din `w3c/wcag` (guidelines/sc/20, 21, 22; terms/20) | „W3C Document License” (LICENSE.md al depozitului, citit) | texte ale criteriilor, luminanță relativă, raport de contrast | citire documentație publică (fișiere integrale) | 15 |
-| 2026-11-09 | Repo propriu `tezaur` (branch `chore/provenance-fixes`, apoi `spec/batch-1`): README.md, REVIEW.md, COMPETITION.md, `src/bib.rs`, `index.rs`, `ingest.rs`, `online.rs`, `audit.rs`, `fff.rs`, `tezaur.html` | Licență proprie MIT (LICENSE); nu e țintă terță | starea actuală a funcțiilor, pentru a nu respecifica ce există | citire (fără rulare) și calcul de contrast pe valorile CSS | toate |
+| 2026-11-09 | Repo propriu `tezaur` (branch `chore/provenance-fixes`, apoi `spec/batch-1`): README.md, REVIEW.md, COMPETITION.md, `src/bib.rs`, `index.rs`, `ingest.rs`, `online.rs`, `audit.rs`, `fff.rs`, `tezaur.html` | Licență proprie Apache-2.0 (LICENSE); nu e țintă terță | starea actuală a funcțiilor, pentru a nu respecifica ce există | citire (fără rulare) și calcul de contrast pe valorile CSS | toate |
 
 ## Ce nu s-a putut citi (declarat)
 

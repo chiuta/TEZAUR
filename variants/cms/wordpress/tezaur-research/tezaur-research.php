@@ -3,7 +3,7 @@
  * Plugin Name: TEZAUR Research
  * Description: Ask your own library from WordPress: [tezaur_ask] and [tezaur_search] shortcodes backed by a `tezaur serve` instance. The access token stays on the server side.
  * Version: 0.1.0
- * License: MIT
+ * License: Apache-2.0
  */
 if (!defined('ABSPATH')) exit;
 

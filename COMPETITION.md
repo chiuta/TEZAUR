@@ -73,7 +73,7 @@ Concluzia rămâne cea de mai sus: poziționarea defensabilă este „stratul lo
 Acest calificativ nu se poate câștiga prin cod scris de o singură persoană într-o după-amiază; se câștigă prin utilizare reală, măsurători pe documente reale și feedback de la oameni care nu sunt autorul.
 
 ## Licență
-MIT, autor Alexio (https://trom.tf), ca la celelalte aplicații. Fișierul `LICENSE` este în rădăcina proiectului și în pachetele `.deb`, PyPI și npm. Notă: MIT este mai permisivă decât AGPL/GPL folosite de llm-for-zotero și Zotero RAG Assistant — oricine poate prelua codul TEZAUR, inclusiv în produse închise; asta e consecința alegerii, nu o problemă tehnică.
+Apache-2.0, autor Alexio (https://trom.tf), ca la celelalte aplicații. Fișierul `LICENSE` este în rădăcina proiectului și în pachetele `.deb`, PyPI și npm. Notă: Apache-2.0 este permisivă (cu o concesiune explicită de brevete), spre deosebire de AGPL/GPL folosite de llm-for-zotero și Zotero RAG Assistant — oricine poate prelua codul TEZAUR, inclusiv în produse închise; asta e consecința alegerii, nu o problemă tehnică.
 
 ## Surse
 - [7 Best AI Research Assistants (2026) — Atlas (publicat de un vânzător concurent)](https://www.atlasworkspace.ai/blog/best-ai-research-assistants)
