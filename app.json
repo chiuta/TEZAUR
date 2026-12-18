@@ -13,8 +13,8 @@
     "tezaur.vlang",
     "tz.vlang"
   ],
-  "sizeBytes": 559915,
-  "sha256": "faa9349822d69af09003ca812cfc4f3b3a6b27d2e77069d8db660ee37f3ef117",
+  "sizeBytes": 591945,
+  "sha256": "6435cf8b5bafab99c0d9a0e5bf6a1fe24dfbfcaf7c45e1c0e63f235d6046d050",
   "csp": {
     "present": true,
     "directives": {
@@ -54,7 +54,8 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
@@ -64,7 +65,8 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "selfSerializing": false,
@@ -79,5 +81,16 @@
       "rule": "unprefixed-storage",
       "reason": "«tz.vlang» este citită doar ca valoare veche la migrarea spre «tezaur.vlang»"
     }
-  ]
+  ],
+  "quality": {
+    "scores": {
+      "perf": 69,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }

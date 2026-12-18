@@ -315,6 +315,7 @@ Trade-free: no tracking, no ads. If it is useful to you, you can support the aut
 
 - `cargo fmt --check`: **ok**.
 - Verificări locale rulate la 2026-12-18 (cargo 1.97): `cargo clippy -D warnings` și `cargo test` nu au apucat să se încheie (limită de timp depășită pe o mașină supraîncărcată) — nerulate; `cargo audit` nu este instalat — nerulat.
+- Pagina de prezentare (`index.html`): scoruri Lighthouse 12.8.2 măsurate la 2026-12-18 pe un server local, fără compresie, cu emulare mobilă și rețea 4G încetinită: performanță 69, accesibilitate 100, bune practici 100, SEO 100. Dialogul „Calitate și securitate” se deschide cu `index.html?calitate` sau `#calitate` și arată aceste scoruri împreună cu verificări făcute chiar în browserul tău (inclusiv politica CSP a paginii, care permite deocamdată `unsafe-inline`, excepție declarată în `fff.config.json`).
 
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
 - Dependențele sunt urmărite de Dependabot (`.github/dependabot.yml`); actualizările de versiune majoră sunt excluse automat.
