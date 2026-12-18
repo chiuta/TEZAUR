@@ -310,3 +310,12 @@ pdf.js 3.11.174 (Apache-2.0) is bundled locally in the PWA (`pwa/vendor/pdfjs`, 
 ## Support
 
 Trade-free: no tracking, no ads. If it is useful to you, you can support the author: https://buymeacoffee.com/echo.of.the.strings
+
+## Calitate și securitate
+
+- `cargo fmt --check`: **ok**.
+- Verificări locale rulate la 2026-12-18 (cargo 1.97): `cargo clippy -D warnings` și `cargo test` nu au apucat să se încheie (limită de timp depășită pe o mașină supraîncărcată) — nerulate; `cargo audit` nu este instalat — nerulat.
+
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
+- Dependențele sunt urmărite de Dependabot (`.github/dependabot.yml`); actualizările de versiune majoră sunt excluse automat.
+- Licență: Apache-2.0.
