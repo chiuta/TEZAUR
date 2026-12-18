@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "slug": "tezaur",
+  "name": "TEZAUR — fiecare afirmație, legată de o pagină",
+  "version": "0.6.0",
+  "updated": "2026-11-22",
+  "description": "TEZAUR: asistent local de cercetare pentru teze. Instruit să răspundă din sursele tale, citează pagina; citările sunt verificate mecanic. Open source, Apache-2.0.",
+  "egress": [],
+  "permissions": [
+    "localStorage"
+  ],
+  "storageKeys": [
+    "tezaur.vlang",
+    "tz.vlang"
+  ],
+  "sizeBytes": 559915,
+  "sha256": "faa9349822d69af09003ca812cfc4f3b3a6b27d2e77069d8db660ee37f3ef117",
+  "csp": {
+    "present": true,
+    "directives": {
+      "default-src": "'self'",
+      "script-src": "'self' 'unsafe-inline'",
+      "style-src": "'self' 'unsafe-inline'",
+      "img-src": "'self' data: blob:",
+      "media-src": "'self' blob:",
+      "connect-src": "'self'",
+      "object-src": "'none'",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "unsafe-inline",
+    "connect": "'self'"
+  },
+  "features": {
+    "export": false,
+    "import": false,
+    "i18n": [
+      "ro",
+      "en",
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    },
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "selfSerializing": false,
+  "cspExceptions": [
+    {
+      "rule": "script-unsafe-inline",
+      "reason": "pagina single-file folosește handlere inline (onclick) și un script inline; varianta web/extensie are fișiere separate (variants/build-web.py)"
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "unprefixed-storage",
+      "reason": "«tz.vlang» este citită doar ca valoare veche la migrarea spre «tezaur.vlang»"
+    }
+  ]
+}
