@@ -13,13 +13,13 @@
     "tezaur.vlang",
     "tz.vlang"
   ],
-  "sizeBytes": 591945,
-  "sha256": "6435cf8b5bafab99c0d9a0e5bf6a1fe24dfbfcaf7c45e1c0e63f235d6046d050",
+  "sizeBytes": 592071,
+  "sha256": "7f30bbda22cd90705bdc9405a8f411ec41811ad64b199c74f9c436eda0bf6c5b",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'self'",
-      "script-src": "'self' 'unsafe-inline'",
+      "script-src": "sha256×7",
       "style-src": "'self' 'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "'self' blob:",
@@ -29,7 +29,7 @@
       "form-action": "'none'",
       "upgrade-insecure-requests": "''"
     },
-    "scriptInline": "unsafe-inline",
+    "scriptInline": "hash",
     "connect": "'self'"
   },
   "features": {
@@ -70,12 +70,6 @@
     ]
   },
   "selfSerializing": false,
-  "cspExceptions": [
-    {
-      "rule": "script-unsafe-inline",
-      "reason": "pagina single-file folosește handlere inline (onclick) și un script inline; varianta web/extensie are fișiere separate (variants/build-web.py)"
-    }
-  ],
   "exceptions": [
     {
       "rule": "unprefixed-storage",

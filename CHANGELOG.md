@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- Securitate: politica CSP din `<meta>` a paginii de prezentare (`index.html`) nu mai permite `'unsafe-inline'` la `script-src`; cele 7 scripturi inline sunt permise prin hash-uri SHA-256 (fără `'self'`, pagina nu încarcă fișiere JavaScript proprii), iar excepția `script-unsafe-inline` din `fff.config.json` a fost scoasă. `style-src` rămâne neschimbat. Verificat în Chromium (desktop și mobil): 0 încălcări CSP înainte și după, același comportament (limbi, tur, galerie, demo, dialogul „Calitate și securitate”); scripturile injectate, handlerele inline și `javascript:` sunt acum blocate. După orice modificare a unui script inline din `index.html` hash-urile se recalculează cu `fixcsp` (fff-kit).
+
 - Securitate: `tezaur serve` nu mai trimite `Access-Control-Allow-Origin: *` pe `/api/mesh/*` când nodul nu are `--token`; înainte, orice pagină web deschisă în același browser putea citi documentele partajate, lista de peers și pachetul Mesh. Cu `--token`, CORS rămâne (peerii din browser trimit Bearer). Teste: `variants/tests/test_security.py`.
 
 ## 0.6.0 — 2026-11-19

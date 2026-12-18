@@ -1,10 +1,4 @@
 {
- "cspExceptions": [
-  {
-   "rule": "script-unsafe-inline",
-   "reason": "pagina single-file folosește handlere inline (onclick) și un script inline; varianta web/extensie are fișiere separate (variants/build-web.py)"
-  }
- ],
  "exceptions": [
   {
    "rule": "unprefixed-storage",
