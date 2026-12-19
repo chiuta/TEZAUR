@@ -273,6 +273,23 @@ A mai eszközökhöz való viszonyáért lásd a [COMPETITION.md](COMPETITION.md
 és -párosítás, hivatkozáselemzés és oldal-átírás, REPL-elemzés, hordozható elrendezés, valamint a modellkliens
 mindkét protokollra (Ollama NDJSON, OpenAI SSE) folyamaton belüli hamis szerverekkel szemben.
 
+<!-- fff:quality:start -->
+## Minőség és biztonság
+
+**Lighthouse** (2026-12-18; v12.8.2; mobil emuláció, tömörítés nélküli helyi szerver): teljesítmény 69 · akadálymentesség 100 · ajánlott eljárások 100 · SEO 100.
+
+A pontszámokat tömörítés nélküli helyi szerveren mértük; más szervereken az eredmények eltérhetnek.
+
+**Élő minőségoldal:** adja hozzá az oldal címéhez a `?calitate` részt (vagy utána a `#calitate` részt), hogy lássa a pontszámgyűrűket, a saját böngészőjében mért teljesítményellenőrzéseket és a biztonsági ellenőrzéseket (HTTPS, Content-Security-Policy, sütik, harmadik felek szerverei és más).
+
+- **Content-Security-Policy:** az oldal szigorú szabályzatot deklarál a szkriptekre, amely sem az `unsafe-inline`, sem az `unsafe-eval` használatát nem engedi.
+- **Nincs deklarált külső kapcsolat:** az oldal nem deklarál kimenő szervereket (egress: none).
+- **Sebezhetőségek jelentése:** lásd a `SECURITY.md` fájlt.
+- **Függőségfrissítések:** a Dependabot be van kapcsolva (`.github/dependabot.yml`).
+
+A legutóbbi ellenőrzések (formázás, linting, tesztek, függőségi audit) részletei a fő README-ben találhatók.
+<!-- fff:quality:end -->
+
 ## Licenc
 
 Apache-2.0 © 2026 Alexio (https://trom.tf) — lásd [LICENSE](LICENSE).

@@ -273,6 +273,23 @@ ce à quoi sert la disposition portable.
 et correspondance BibTeX, analyse des citations et réécriture des pages, analyse REPL, disposition portable, et client de modèle
 pour les deux protocoles (Ollama NDJSON, OpenAI SSE) face à de faux serveurs en processus.
 
+<!-- fff:quality:start -->
+## Qualité et sécurité
+
+**Lighthouse** (2026-12-18 ; v12.8.2 ; émulation mobile, serveur local sans compression) : performance 69 · accessibilité 100 · bonnes pratiques 100 · SEO 100.
+
+Les scores ont été mesurés sur un serveur local sans compression ; sur d'autres hébergements, les résultats peuvent différer.
+
+**Page qualité en direct :** ajoutez `?calitate` à l'adresse de la page (ou `#calitate` après celle-ci) pour voir les cercles de score, les contrôles de performance mesurés dans votre propre navigateur et les contrôles de sécurité (HTTPS, Content-Security-Policy, cookies, hôtes tiers et plus encore).
+
+- **Content-Security-Policy :** la page déclare une politique stricte pour les scripts, qui n'autorise ni `unsafe-inline` ni `unsafe-eval`.
+- **Aucune connexion externe déclarée :** la page ne déclare aucun hôte sortant (egress: none).
+- **Signalement des vulnérabilités :** voir `SECURITY.md`.
+- **Mises à jour des dépendances :** Dependabot est activé (`.github/dependabot.yml`).
+
+Le détail des derniers contrôles (formatage, linting, tests, audit des dépendances) figure dans le README principal.
+<!-- fff:quality:end -->
+
 ## Licence
 
 Apache-2.0 © 2026 Alexio (https://trom.tf) — voir [LICENSE](LICENSE).

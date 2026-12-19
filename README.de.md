@@ -273,6 +273,23 @@ wofür das portable Layout gedacht ist.
 und -Abgleich, Zitat-Parsing und Seitenumschreibung, REPL-Parsing, portables Layout und der Modell-Client
 für beide Protokolle (Ollama NDJSON, OpenAI SSE) gegen prozessinterne Fake-Server.
 
+<!-- fff:quality:start -->
+## Qualität und Sicherheit
+
+**Lighthouse** (2026-12-18; v12.8.2; Mobilgeräte-Emulation, lokaler Server ohne Komprimierung): Leistung 69 · Barrierefreiheit 100 · Best Practices 100 · SEO 100.
+
+Die Werte wurden auf einem lokalen Server ohne Komprimierung gemessen; auf anderen Servern können die Ergebnisse abweichen.
+
+**Live-Qualitätsseite:** Hängen Sie `?calitate` an die Seitenadresse an (oder `#calitate` dahinter), um Score-Ringe, im eigenen Browser gemessene Leistungsprüfungen und Sicherheitsprüfungen (HTTPS, Content-Security-Policy, Cookies, Drittanbieter-Hosts und mehr) zu sehen.
+
+- **Content-Security-Policy:** Die Seite deklariert eine strenge Richtlinie für Skripte, die weder `unsafe-inline` noch `unsafe-eval` erlaubt.
+- **Keine externen Verbindungen deklariert:** Die Seite deklariert keine ausgehenden Hosts (egress: none).
+- **Schwachstellen melden:** siehe `SECURITY.md`.
+- **Abhängigkeits-Updates:** Dependabot ist aktiviert (`.github/dependabot.yml`).
+
+Details zu den letzten Prüfungen (Formatierung, Linting, Tests, Abhängigkeitsprüfung) stehen in der Haupt-README.
+<!-- fff:quality:end -->
+
 ## Lizenz
 
 Apache-2.0 © 2026 Alexio (https://trom.tf) — siehe [LICENSE](LICENSE).

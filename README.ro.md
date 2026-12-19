@@ -273,6 +273,23 @@ ceea ce este scopul aspectului portabil.
 și potrivirea BibTeX, parsarea citărilor și rescrierea paginilor, parsarea REPL, aspectul portabil și clientul de model
 pentru ambele protocoale (Ollama NDJSON, OpenAI SSE) față de servere false în proces.
 
+<!-- fff:quality:start -->
+## Calitate și securitate
+
+**Lighthouse** (2026-12-18; v12.8.2; emulare mobilă, server local fără compresie): performanță 69 · accesibilitate 100 · bune practici 100 · SEO 100.
+
+Scorurile au fost măsurate pe un server local fără compresie; pe alte servere rezultatele pot diferi.
+
+**Pagina de calitate în direct:** adăugați `?calitate` la adresa paginii (sau `#calitate` după ea) pentru a vedea cercurile scorurilor, verificările de performanță măsurate în propriul browser și verificările de securitate (HTTPS, Content-Security-Policy, cookie-uri, gazde ale terților și altele).
+
+- **Content-Security-Policy:** pagina declară o politică strictă pentru scripturi, care nu permite nici `unsafe-inline`, nici `unsafe-eval`.
+- **Nicio conexiune externă declarată:** pagina nu declară nicio gazdă către care să se conecteze (egress: none).
+- **Raportarea vulnerabilităților:** vezi `SECURITY.md`.
+- **Actualizări ale dependențelor:** Dependabot este activat (`.github/dependabot.yml`).
+
+Detaliile ultimelor verificări (formatare, linting, teste, audit al dependențelor) se găsesc în README-ul principal.
+<!-- fff:quality:end -->
+
 ## Licență
 
 Apache-2.0 © 2026 Alexio (https://trom.tf) — vezi [LICENSE](LICENSE).
