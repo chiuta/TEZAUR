@@ -3,7 +3,7 @@
 (reverse proxy / tunnel to this port); the library and the model stay on your machine, only questions and answers cross Slack.
 Env: SLACK_SIGNING_SECRET (required), ALLOWED_SLACK_USERS (comma-separated user ids, required), PORT (default 8790)."""
 import hashlib, hmac, json, os, sys, threading, time, urllib.parse, urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import common
 
 SECRET = os.environ.get("SLACK_SIGNING_SECRET", "")
@@ -28,8 +28,12 @@ def delayed(url, text):
 
 
 class H(BaseHTTPRequestHandler):
+    timeout = 15  # seconds: a client that stalls mid-request is dropped
+
     def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        body = common.read_body(self)
+        if body is None:
+            self.send_response(413); self.end_headers(); return
         if not verify(SECRET, self.headers.get("X-Slack-Request-Timestamp", ""), body, self.headers.get("X-Slack-Signature", "")):
             self.send_response(401); self.end_headers(); return
         f = {k: v[0] for k, v in urllib.parse.parse_qs(body.decode()).items()}
@@ -48,4 +52,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not SECRET or not ALLOWED:
         sys.exit("Set SLACK_SIGNING_SECRET and ALLOWED_SLACK_USERS.")
-    HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8790"))), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8790"))), H).serve_forever()

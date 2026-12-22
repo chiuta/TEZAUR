@@ -3,7 +3,7 @@
 Needs `pip install pynacl` (Discord requires Ed25519 signature checks). Register the command once (see README).
 Env: DISCORD_PUBLIC_KEY, DISCORD_APP_ID (both from the developer portal), ALLOWED_DISCORD_USERS (user ids, required), PORT (8791)."""
 import json, os, sys, threading, urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import common
 
 PUBKEY = os.environ.get("DISCORD_PUBLIC_KEY", "")
@@ -44,8 +44,12 @@ def handle(body):
 
 
 class H(BaseHTTPRequestHandler):
+    timeout = 15  # seconds: a client that stalls mid-request is dropped
+
     def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        body = common.read_body(self)
+        if body is None:
+            self.send_response(413); self.end_headers(); return
         if not verify(PUBKEY, self.headers.get("X-Signature-Ed25519", ""), self.headers.get("X-Signature-Timestamp", ""), body):
             self.send_response(401); self.end_headers(); return
         b = json.dumps(handle(body)).encode()
@@ -57,4 +61,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not (PUBKEY and APP_ID and ALLOWED):
         sys.exit("Set DISCORD_PUBLIC_KEY, DISCORD_APP_ID and ALLOWED_DISCORD_USERS.")
-    HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8791"))), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8791"))), H).serve_forever()

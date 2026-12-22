@@ -26,6 +26,16 @@ def run(cmd: str, arg: str = "") -> str:
     return out + ("\n\n" + "\n".join(warn) if warn else "")
 
 
+def read_body(h, limit: int = 1 << 20):
+    """Request body of a webhook, read BEFORE the signature can be checked, so it is bounded: a missing, negative or huge
+    Content-Length returns None (`read(-1)` would wait for the client to hang up, a huge one would fill memory)."""
+    try:
+        n = int(h.headers.get("Content-Length", 0))
+    except ValueError:
+        return None
+    return h.rfile.read(n) if 0 <= n <= limit else None
+
+
 def route(text: str) -> str:
     """'/ask q', '/search q', '/sources', '/help', or free text -> reply."""
     text = text.strip()

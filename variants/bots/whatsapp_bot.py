@@ -3,7 +3,7 @@
 Env: WA_VERIFY_TOKEN (any string you also enter in Meta's webhook setup), WA_APP_SECRET (signature check), WA_ACCESS_TOKEN,
 WA_PHONE_ID, ALLOWED_WA_NUMBERS (digits only, comma-separated, required), PORT (8792)."""
 import hashlib, hmac, json, os, sys, threading, urllib.parse, urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import common
 
 GRAPH = os.environ.get("WA_GRAPH", "https://graph.facebook.com/v20.0")
@@ -34,6 +34,8 @@ def messages(payload):
 
 
 class H(BaseHTTPRequestHandler):
+    timeout = 15  # seconds: a client that stalls mid-request is dropped
+
     def do_GET(self):  # webhook verification handshake
         q = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).items()}
         if q.get("hub.mode") == "subscribe" and hmac.compare_digest(q.get("hub.verify_token", ""), cfg("WA_VERIFY_TOKEN")):
@@ -42,7 +44,9 @@ class H(BaseHTTPRequestHandler):
             self.send_response(403); self.end_headers()
 
     def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        body = common.read_body(self)
+        if body is None:
+            self.send_response(413); self.end_headers(); return
         if not verify(cfg("WA_APP_SECRET"), body, self.headers.get("X-Hub-Signature-256")):
             self.send_response(401); self.end_headers(); return
         for sender, text in messages(json.loads(body)):
@@ -56,4 +60,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not (cfg("WA_VERIFY_TOKEN") and cfg("WA_APP_SECRET") and cfg("WA_ACCESS_TOKEN") and cfg("WA_PHONE_ID") and ALLOWED):
         sys.exit("Set WA_VERIFY_TOKEN, WA_APP_SECRET, WA_ACCESS_TOKEN, WA_PHONE_ID and ALLOWED_WA_NUMBERS.")
-    HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8792"))), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8792"))), H).serve_forever()
