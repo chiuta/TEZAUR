@@ -2,8 +2,8 @@
 
 ## 0.7.0 — 2026-12-26
 
-- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
-- Instalabilă ca aplicație (PWA): manifest, icoane-monogramă și service worker; după prima deschidere funcționează și offline. Deschisă din fișier (file://) rămâne la fel ca înainte.
+- Versiunea și data paginii de prezentare aliniate (0.7.0 · 26 decembrie 2026) în meta, în textele celor 8 limbi și în `app.json`.
+- Fără PWA și fără bara „versiune nouă” la rădăcină: pagina de la `/` este prezentarea (fluxul Pages o publică cu `sw.js` de dezinstalare), iar aplicația instalabilă rămâne la `/app/`, construită din `pwa/`. O variantă cu service worker la rădăcină, publicată pentru scurt timp pe 26 decembrie, a fost retrasă în aceeași zi.
 
 ## Nepublicat
 

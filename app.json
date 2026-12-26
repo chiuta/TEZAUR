@@ -7,20 +7,19 @@
   "description": "TEZAUR: asistent local de cercetare pentru teze. Instruit să răspundă din sursele tale, citează pagina; citările sunt verificate mecanic. Open source, Apache-2.0.",
   "egress": [],
   "permissions": [
-    "serviceWorker",
     "localStorage"
   ],
   "storageKeys": [
     "tezaur.vlang",
     "tz.vlang"
   ],
-  "sizeBytes": 596845,
-  "sha256": "c9fbd8f56d492be44092d5c5e135806eaa9f3ebc7d93d929fea56fd93af92d6f",
+  "sizeBytes": 592071,
+  "sha256": "4a9f34cf63ce34870df9723464d7b9fd5c9e51919dedab6a9b19ddc0edf6783d",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'self'",
-      "script-src": "sha256×9",
+      "script-src": "sha256×7",
       "style-src": "'self' 'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "'self' blob:",
@@ -28,9 +27,7 @@
       "object-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "upgrade-insecure-requests": "''",
-      "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'self'"
@@ -49,8 +46,8 @@
       "de"
     ],
     "pwa": {
-      "manifest": true,
-      "serviceWorker": true
+      "manifest": false,
+      "serviceWorker": false
     },
     "modules": [
       "core",
