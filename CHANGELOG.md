@@ -1,5 +1,10 @@
 # Jurnal de modificări — TEZAUR
 
+## 0.7.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+- Instalabilă ca aplicație (PWA): manifest, icoane-monogramă și service worker; după prima deschidere funcționează și offline. Deschisă din fișier (file://) rămâne la fel ca înainte.
+
 ## Nepublicat
 
 - Securitate: politica CSP din `<meta>` a paginii de prezentare (`index.html`) nu mai permite `'unsafe-inline'` la `script-src`; cele 7 scripturi inline sunt permise prin hash-uri SHA-256 (fără `'self'`, pagina nu încarcă fișiere JavaScript proprii), iar excepția `script-unsafe-inline` din `fff.config.json` a fost scoasă. `style-src` rămâne neschimbat. Verificat în Chromium (desktop și mobil): 0 încălcări CSP înainte și după, același comportament (limbi, tur, galerie, demo, dialogul „Calitate și securitate”); scripturile injectate, handlerele inline și `javascript:` sunt acum blocate. După orice modificare a unui script inline din `index.html` hash-urile se recalculează cu `fixcsp` (fff-kit).

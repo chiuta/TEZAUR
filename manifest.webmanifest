@@ -1,0 +1,36 @@
+{
+  "name": "TEZAUR",
+  "short_name": "TEZAUR",
+  "description": "TEZAUR: asistent local de cercetare pentru teze. Instruit să răspundă din sursele tale, citează pagina; citările sunt verificate mecanic. Open source, Apache-2.0.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ro",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": [
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "x_fff_pwa": 1
+}

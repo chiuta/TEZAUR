@@ -2,24 +2,25 @@
   "schema": 1,
   "slug": "tezaur",
   "name": "TEZAUR — fiecare afirmație, legată de o pagină",
-  "version": "0.6.0",
-  "updated": "2026-11-22",
+  "version": "0.7.0",
+  "updated": "2026-12-26",
   "description": "TEZAUR: asistent local de cercetare pentru teze. Instruit să răspundă din sursele tale, citează pagina; citările sunt verificate mecanic. Open source, Apache-2.0.",
   "egress": [],
   "permissions": [
+    "serviceWorker",
     "localStorage"
   ],
   "storageKeys": [
     "tezaur.vlang",
     "tz.vlang"
   ],
-  "sizeBytes": 592071,
-  "sha256": "7f30bbda22cd90705bdc9405a8f411ec41811ad64b199c74f9c436eda0bf6c5b",
+  "sizeBytes": 596845,
+  "sha256": "c9fbd8f56d492be44092d5c5e135806eaa9f3ebc7d93d929fea56fd93af92d6f",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'self'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×9",
       "style-src": "'self' 'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "'self' blob:",
@@ -27,7 +28,9 @@
       "object-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "upgrade-insecure-requests": "''"
+      "upgrade-insecure-requests": "''",
+      "manifest-src": "'self'",
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'self'"
@@ -46,8 +49,8 @@
       "de"
     ],
     "pwa": {
-      "manifest": false,
-      "serviceWorker": false
+      "manifest": true,
+      "serviceWorker": true
     },
     "modules": [
       "core",
